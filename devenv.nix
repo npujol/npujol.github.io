@@ -1,15 +1,4 @@
-{
-  pkgs,
-  lib,
-  config,
-  inputs,
-  ...
-}:
-
-{
-  # https://devenv.sh/basics/
-  env.GREET = "devenv";
-
+{pkgs, ...}: {
   # https://devenv.sh/packages/
   packages = [
     pkgs.git
@@ -17,42 +6,34 @@
     pkgs.go
     pkgs.python3
     pkgs.pre-commit
+    # pkgs.nodejs_22
   ];
-
-  # https://devenv.sh/languages/
-  # languages.rust.enable = true;
-
-  # https://devenv.sh/processes/
-  # processes.dev.exec = "${lib.getExe pkgs.watchexec} -n -- ls -la";
-
-  # https://devenv.sh/services/
-  # services.postgres.enable = true;
-
-  # https://devenv.sh/scripts/
-  scripts.hello.exec = ''
-    echo hello from $GREET
-  '';
-
-  # https://devenv.sh/basics/
-  enterShell = ''
-    hello         # Run scripts directly
-    git --version # Use packages
-  '';
-
-  # https://devenv.sh/tasks/
-  # tasks = {
-  #   "myproj:setup".exec = "mytool build";
-  #   "devenv:enterShell".after = [ "myproj:setup" ];
-  # };
-
-  # https://devenv.sh/tests/
-  enterTest = ''
-    echo "Running tests"
-    git --version | grep --color=auto "${pkgs.git.version}"
-  '';
 
   # https://devenv.sh/git-hooks/
   git-hooks.hooks.shellcheck.enable = true;
+
+  # git-hooks.hooks.eslint = {
+  #   enable = true;
+  #   name = "eslint";
+  #   settings.exec = "npx eslint --fix";
+  #   files.pattern = "\\.(js|mjs|cjs)$";
+  #   enterHook = "if [ ! -d node_modules ]; then npm ci; fi";
+  # };
+
+  # git-hooks.hooks.prettier = {
+  #   enable = true;
+  #   name = "prettier";
+  #   settings.exec = "npx prettier --write";
+  #   files.pattern = "\\.(js|mjs|cjs|ts|json|css|html|md)$";
+  # };
+
+  # git-hooks.hooks.tsc = {
+  #   enable = true;
+  #   name = "tsc";
+  #   settings.exec = "npx tsc --noEmit -p tsconfig.json";
+  #   files.pattern = "\\.(ts|mts|cjs|mjs)$";
+  #   pass_filenames = false; # type-check the whole project, not individual files
+  # };
 
   # See full reference at https://devenv.sh/reference/options/
 }
